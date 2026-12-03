@@ -1276,5 +1276,52 @@ onAuthStateChanged(auth, u=>{
 });
 draw();
 </script>
+<script data-rakshak-site="23885f7d-54b1-44a8-ad90-6d73981922f6">
+  (function () {
+    try {
+      var endpoint = "https://www.rakshakfirewall.com/api/ingest";
+      var siteId = "23885f7d-54b1-44a8-ad90-6d73981922f6";
+      var browserKey = "a11f43b3a8864aec9f1deaecbe5b9e58186d8c92253b4a51a643474b1857cd40";
+      var lastPath = "";
+      function sendVisit() {
+        try {
+          var current = location.pathname + location.search;
+          if (!current || current === lastPath) return;
+          lastPath = current;
+          fetch(endpoint, {
+            method: "POST",
+            keepalive: true,
+            headers: {
+              "Content-Type": "application/json",
+              "x-site-key": browserKey
+            },
+            body: JSON.stringify({
+              site_id: siteId,
+              key: browserKey,
+              url: current,
+              referrer: document.referrer
+            })
+          });
+        } catch (e) {}
+      }
+      sendVisit();
+      if (!window.__rakshakNavPatched) {
+        window.__rakshakNavPatched = true;
+        ["pushState", "replaceState"].forEach(function (fn) {
+          var orig = history[fn];
+          if (typeof orig === "function") {
+            history[fn] = function () {
+              var out = orig.apply(this, arguments);
+              setTimeout(sendVisit, 0);
+              return out;
+            };
+          }
+        });
+        window.addEventListener("popstate", sendVisit);
+        window.addEventListener("hashchange", sendVisit);
+      }
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
