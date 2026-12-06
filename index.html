@@ -77,7 +77,54 @@ OneSignalDeferred.push(async function(OneSignal) {
   100%{background-position:300%;}
 }
     </style>
-    
+    <style>
+      /* MY DIGITAL PROJECTS */
+.projects-section {
+  padding: 25px 12px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 18px;
+}
+
+.project-card {
+  background: rgba(20,20,50,.88);
+  border: 1px solid rgba(180,130,255,.4);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: left;
+  box-shadow: 0 8px 25px rgba(0,0,0,.2);
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #8b5cf655;
+}
+
+.project-card h3 {
+  color: #d8b4fe;
+}
+
+.project-card p {
+  color: #eee;
+  line-height: 1.6;
+}
+
+.project-card a {
+  display: inline-block;
+  background: linear-gradient(90deg,#7c3aed,#ec4899);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 9px;
+  margin-top: 10px;
+      }
+      </style>
+  
   <style>
     /* ===== Announcement Bar ===== */
 .announcement {
