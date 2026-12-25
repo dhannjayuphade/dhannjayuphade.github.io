@@ -125,6 +125,7 @@ main .card:hover{box-shadow:0 14px 34px rgba(79,70,229,.3);border-color:#6366f1}
 .petal{opacity:.35}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 body.logged-in .bottom-nav a[href="login.html"]{display:none}
+.comment .del{margin:4px 0 0;padding:3px 12px;font-size:12px;background:#b91c1c}
 </style>
 </head>
 <body>
@@ -187,8 +188,6 @@ const suvichars=[
 ];
 $("suvicharText").textContent=suvichars[new Date().getDate()%suvichars.length];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-let likes=+store.get("suv_like")||0; $("suvLike").textContent=likes;
-$("likeBtn").onclick=()=>{store.set("suv_like",++likes);$("suvLike").textContent=likes};
 $("shareBtn").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent("🌟 सुविचार:\n"+$("suvicharText").textContent+"\n\nhttps://dhannjayuphade.github.io/suvichar/"),"_blank");
 const visits=(+store.get("vcount")||0)+1; store.set("vcount",visits); $("visits").textContent=visits;
 
@@ -240,7 +239,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("service-worker
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, doc, setDoc, deleteDoc, increment } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
 const app=getApps()[0]||initializeApp({
     apiKey: "AIzaSyDz443NrLvqfceSGMzNPThMS3vuJ2z0vPY",
@@ -253,19 +252,30 @@ const app=getApps()[0]||initializeApp({
     measurementId: "G-Y76NHS7ZV8"
   });
 try{getAnalytics(app)}catch(e){}
-const auth=getAuth(app),db=getFirestore(app);
+const auth=getAuth(app),db=getFirestore(app,"default");
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
 const say=t=>$("cStatus").textContent=t;
-let user=null;
-onAuthStateChanged(auth,u=>{user=u;
-  try{u?localStorage.setItem("loggedIn","1"):localStorage.removeItem("loggedIn")}catch(e){}
-  document.body.classList.toggle("logged-in",!!u);
-  if(u){$("adBox").style.display="none";if($("miniLink").getAttribute("href")==="login.html")$("miniAd").style.display="none"}$("loginBtn").hidden=!!u;$("cname").hidden=!!u});
-$("loginBtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>say("Login झाले नाही."));
-$("comment").oninput=()=>$("count").textContent=$("comment").value.length+"/500";
-const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return !t?"":m<1?"आत्ताच":m<60?m+" मिनिटांपूर्वी":m<1440?Math.floor(m/60)+" तासांपूर्वी":new Date(t).toLocaleDateString("mr-IN")};
-onSnapshot(query(collection(db,"comments"),orderBy("time","desc"),limit(50)),snap=>{
+let user=null,lastSnap=null;
+const ADMIN="dhannjayuphade5@gmail.com";
+const canDelete=c=>!!user&&(c.uid===user.uid||(user.email===ADMIN&&user.emailVerified));
+
+// Likes are shared: everyone sees the same count, one like per device
+const likeRef=doc(db,"stats","likes");
+const liked=()=>{try{return localStorage.getItem("suv_liked")==="1"}catch(e){return false}};
+const markLiked=()=>{$("likeBtn").textContent="💖 Liked";$("likeBtn").disabled=true};
+if(liked())markLiked();
+onSnapshot(likeRef,d=>$("suvLike").textContent=d.data()?.count||0,()=>$("suvLike").textContent="–");
+$("likeBtn").onclick=async()=>{
+  if(liked())return;
+  $("likeBtn").disabled=true;
+  try{await setDoc(likeRef,{count:increment(1)},{merge:true});try{localStorage.setItem("suv_liked","1")}catch(e){}markLiked()}
+  catch(e){$("likeBtn").disabled=false;alert("Like नोंदवता आला नाही.")}
+};
+
+function render(){
+  const snap=lastSnap;
+  if(!snap)return;
   if(snap.empty){$("commentList").textContent="पहिली comment तुम्ही करा!";return}
   $("commentList").replaceChildren(...snap.docs.map(d=>{
     const c=d.data(),row=el("div","","comment"),box=el("div"),head=el("div");
@@ -274,15 +284,31 @@ onSnapshot(query(collection(db,"comments"),orderBy("time","desc"),limit(50)),sna
     if(/^https:\/\//.test(c.photo||"")){pic=el("img");pic.src=c.photo;pic.alt=""}
     head.append(el("strong",name),el("time",ago(c.time)));
     box.append(head,el("p",String(c.text||"")));
+    if(canDelete(c)){
+      const del=el("button","🗑️ हटवा","del");
+      del.onclick=async()=>{
+        if(!confirm("ही comment हटवायची?"))return;
+        try{await deleteDoc(d.ref)}catch(e){say("Comment हटवता आली नाही.")}
+      };
+      box.append(del);
+    }
     row.append(pic,box);return row;
   }));
-},()=>{$("commentList").textContent="Comments load झाले नाहीत."});
+}
+onAuthStateChanged(auth,u=>{user=u;render();
+  try{u?localStorage.setItem("loggedIn","1"):localStorage.removeItem("loggedIn")}catch(e){}
+  document.body.classList.toggle("logged-in",!!u);
+  if(u){$("adBox").style.display="none";if($("miniLink").getAttribute("href")==="login.html")$("miniAd").style.display="none"}$("loginBtn").hidden=!!u;$("cname").hidden=!!u});
+$("loginBtn").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>say("Login झाले नाही."));
+$("comment").oninput=()=>$("count").textContent=$("comment").value.length+"/500";
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return !t?"":m<1?"आत्ताच":m<60?m+" मिनिटांपूर्वी":m<1440?Math.floor(m/60)+" तासांपूर्वी":new Date(t).toLocaleDateString("mr-IN")};
+onSnapshot(query(collection(db,"comments"),orderBy("time","desc"),limit(50)),snap=>{lastSnap=snap;render()},()=>{$("commentList").textContent="Comments load झाले नाहीत."});
 $("postBtn").onclick=async()=>{
   const text=$("comment").value.trim();
   if(!text){say("आधी comment लिहा.");return}
   $("postBtn").disabled=true;say("पाठवत आहे...");
   try{
-    await addDoc(collection(db,"comments"),{text,name:user?.displayName||$("cname").value.trim()||"User",photo:user?.photoURL||"",time:Date.now()});
+    await addDoc(collection(db,"comments"),{text,name:user?.displayName||$("cname").value.trim()||"User",photo:user?.photoURL||"",uid:user?.uid||"",time:Date.now()});
     $("comment").value="";$("count").textContent="0/500";say("✅ Comment पाठवली.");
   }catch(e){say("Comment पाठवता आली नाही.")}
   $("postBtn").disabled=false;
