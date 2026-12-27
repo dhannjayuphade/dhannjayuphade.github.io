@@ -6,12 +6,17 @@
   #dnav{position:fixed;left:0;bottom:0;width:100%;display:flex;align-items:flex-end;padding:8px 2px 7px;margin:0;
     background:rgba(10,12,30,.92);backdrop-filter:blur(14px);border-top:1px solid #2a3560;z-index:1000;
     font-family:system-ui,'Segoe UI',sans-serif;animation:dnUp .6s ease both}
-  #dnav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;
+  #dnav a{position:relative;isolation:isolate;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;
     text-decoration:none;font-size:19px;line-height:1.2;transform:none;transition:color .2s}
   #dnav a span.t{font-size:11px;white-space:nowrap}
   #dnav .i{display:block;height:28px;line-height:28px;transition:transform .25s}
   #dnav a:hover .i,#dnav a:active .i{transform:translateY(-4px) scale(1.18)}
-  #dnav a.active{color:#a5b4fc}
+  #dnav a.active{color:#fff;font-weight:700}
+  #dnav a.active::before{content:"";position:absolute;z-index:-1;top:-5px;bottom:-4px;left:3px;right:3px;border-radius:16px;
+    background:linear-gradient(120deg,#4f46e5,#9333ea,#db2777,#4f46e5);background-size:300% 100%;
+    animation:dnPop .5s ease both,dnGlow 3s linear infinite}
+  #dnav a.active::after{content:"";position:absolute;top:-12px;width:22px;height:4px;border-radius:4px;background:#ffb04d;
+    box-shadow:0 0 10px 2px #ff9933;animation:dnBar 1.4s ease-in-out infinite}
   #dnav a.active .i{animation:dnBob 2s ease-in-out infinite}
   #dnav .you .i{position:relative;width:28px;height:28px}
   #dnav .ring{position:absolute;inset:-3px;border-radius:50%;
@@ -24,12 +29,15 @@
     border:2px solid #0a0c1e;animation:dnDot 1.8s ease-in-out infinite}
   #dnav svg{position:absolute;right:-7px;bottom:-5px;width:15px;height:15px}
   body{padding-bottom:80px}
+  @keyframes dnPop{from{transform:scale(.4);opacity:0}}
+  @keyframes dnGlow{0%{background-position:0 0;box-shadow:0 0 8px #6366f1}50%{box-shadow:0 0 18px #c026d3}100%{background-position:300% 0;box-shadow:0 0 8px #6366f1}}
+  @keyframes dnBar{50%{width:34px}}
   @keyframes dnUp{from{transform:translateY(100%)}}
   @keyframes dnBob{50%{transform:translateY(-4px)}}
   @keyframes dnSpin{to{transform:rotate(360deg)}}
   @keyframes dnDot{50%{transform:scale(1.35)}}
   @keyframes dnWave{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-15deg)}86%{transform:rotate(12deg)}}
-  @media (prefers-reduced-motion:reduce){#dnav,#dnav *{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){#dnav,#dnav *,#dnav a::before,#dnav a::after{animation:none!important;transition:none!important}}
   `;
 
   const ITEMS = [
@@ -51,11 +59,13 @@
     const style = el("style", "", CSS);
     document.head.appendChild(style);
 
-    const page = location.pathname.split("/").pop() || "index.html";
+    let page = location.pathname.split("/").pop() || "index.html";
+    if (!page.includes(".")) page += ".html";
     const nav = el("nav");
     nav.id = "dnav";
     ITEMS.forEach(([href, icon, label]) => {
       const a = el("a", href === page ? "active" : "");
+      if (href === page) a.setAttribute("aria-current", "page");
       a.href = href;
       a.append(el("span", "i", icon), el("span", "t", label));
       nav.appendChild(a);
