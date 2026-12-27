@@ -8,24 +8,24 @@
     font-family:system-ui,'Segoe UI',sans-serif;animation:dnUp .6s ease both}
   #dnav a{position:relative;isolation:isolate;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;
     text-decoration:none;font-size:19px;line-height:1.2;transform:none;transition:color .2s}
-  #dnav a span.t{font-size:11px;white-space:nowrap}
-  #dnav .i{display:block;height:28px;line-height:28px;transition:transform .25s}
-  #dnav a:hover .i,#dnav a:active .i{transform:translateY(-4px) scale(1.18)}
+  #dnav a span.dn-t{font-size:11px;white-space:nowrap}
+  #dnav .dn-i{display:block;height:28px;line-height:28px;transition:transform .25s}
+  #dnav a:hover .dn-i,#dnav a:active .dn-i{transform:translateY(-4px) scale(1.18)}
   #dnav a.active{color:#fff;font-weight:700}
   #dnav a.active::before{content:"";position:absolute;z-index:-1;top:-5px;bottom:-4px;left:3px;right:3px;border-radius:16px;
     background:linear-gradient(120deg,#4f46e5,#9333ea,#db2777,#4f46e5);background-size:300% 100%;
     animation:dnPop .5s ease both,dnGlow 3s linear infinite}
   #dnav a.active::after{content:"";position:absolute;top:-12px;width:22px;height:4px;border-radius:4px;background:#ffb04d;
     box-shadow:0 0 10px 2px #ff9933;animation:dnBar 1.4s ease-in-out infinite}
-  #dnav a.active .i{animation:dnBob 2s ease-in-out infinite}
-  #dnav .you .i{position:relative;width:28px;height:28px}
-  #dnav .ring{position:absolute;inset:-3px;border-radius:50%;
+  #dnav a.active .dn-i{animation:dnBob 2s ease-in-out infinite}
+  #dnav .you .dn-i{position:relative;width:28px;height:28px}
+  #dnav .dn-ring{position:absolute;inset:-3px;border-radius:50%;
     background:conic-gradient(#ff9933,#fff,#138808,#4f46e5,#ff4d9d,#ff9933);animation:dnSpin 3s linear infinite}
-  #dnav .pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#141b38;border:2px solid #0a0c1e;
+  #dnav .dn-pic{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#141b38;border:2px solid #0a0c1e;
     box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
-  #dnav .pic img{width:100%;height:100%;object-fit:cover}
-  #dnav .you.out .pic{animation:dnWave 2.8s ease-in-out infinite}
-  #dnav .dot{position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;background:#00e68a;
+  #dnav .dn-pic img{width:100%;height:100%;object-fit:cover}
+  #dnav .you.out .dn-pic{animation:dnWave 2.8s ease-in-out infinite}
+  #dnav .dn-dot{position:absolute;top:-3px;right:-4px;width:8px;height:8px;border-radius:50%;background:#00e68a;
     border:2px solid #0a0c1e;animation:dnDot 1.8s ease-in-out infinite}
   #dnav svg{position:absolute;right:-7px;bottom:-5px;width:15px;height:15px}
   body{padding-bottom:80px}
@@ -67,7 +67,7 @@
       const a = el("a", href === page ? "active" : "");
       if (href === page) a.setAttribute("aria-current", "page");
       a.href = href;
-      a.append(el("span", "i", icon), el("span", "t", label));
+      a.append(el("span", "dn-i", icon), el("span", "dn-t", label));
       nav.appendChild(a);
     });
 
@@ -85,8 +85,8 @@
     you.href = user ? "profile.html" : "login.html";
     you.title = user ? user.name : "Login";
 
-    const icon = el("span", "i");
-    const pic = el("span", "pic");
+    const icon = el("span", "dn-i");
+    const pic = el("span", "dn-pic");
     if (user && user.photo) {
       const img = el("img");
       img.src = user.photo;
@@ -95,8 +95,8 @@
     } else {
       pic.textContent = user ? (user.name.trim().charAt(0).toUpperCase() || "?") : "👤";
     }
-    icon.append(el("span", "ring"), pic);
-    if (user) icon.appendChild(el("span", "dot"));
+    icon.append(el("span", "dn-ring"), pic);
+    if (user) icon.appendChild(el("span", "dn-dot"));
     if (user && user.tick) {
       const NS = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(NS, "svg");
@@ -114,7 +114,7 @@
       svg.append(circle, check);
       icon.appendChild(svg);
     }
-    you.replaceChildren(icon, el("span", "t", "You"));
+    you.replaceChildren(icon, el("span", "dn-t", "You"));
   }
 
   async function watchLogin(you, page) {
