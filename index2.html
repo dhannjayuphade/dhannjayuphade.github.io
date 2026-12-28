@@ -67,6 +67,12 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}
 @keyframes float{50%{transform:translateY(-7px)}}
 @keyframes shine{60%,100%{left:140%}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}.banner::after{display:none}}
+.devbanner{animation:glow 2.5s ease-in-out infinite}
+.devbanner::after{pointer-events:none}
+.devbanner a{display:block}
+.devbanner img{animation:zoom 7s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 10px #4f46e5}50%{box-shadow:0 0 28px #db2777}}
+@keyframes zoom{50%{transform:scale(1.035)}}
 </style>
 </head>
 <body>
@@ -117,6 +123,13 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}
     <a class="card" href="index.html"><i>🏡</i><b>माझा मुख्य पेज</b><small>Main page</small></a>
   </div>
   <p id="noResult" hidden>No results found.</p>
+
+  <section class="banner devbanner" hidden>
+    <a href="https://wa.me/918975881499" target="_blank" rel="noopener">
+      <img src="dev-banner.jpg" alt="Dhannjay Uphade - Website Development services. WhatsApp 8975881499"
+        onload="this.closest('section').hidden=false">
+    </a>
+  </section>
 
   <section class="banner"><img src="creator-studio.jpg" alt="Creator Studio 2.0 advertisement" loading="lazy"></section>
 
