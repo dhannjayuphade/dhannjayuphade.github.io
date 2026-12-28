@@ -134,7 +134,7 @@ footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}
   </section>
 </main>
 <footer>© 2026 Dhannjay Uphade. All Rights Reserved</footer>
-<audio id="welcomeAudio" src="welcome.mp3" preload="none"></audio>
+<audio id="welcomeAudio" src="welcome.mp3" preload="auto"></audio>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -175,6 +175,16 @@ $("themeBtn").onclick = () => {
 };
 
 $("soundBtn").onclick = () => $("welcomeAudio").play().catch(() => {});
+
+// Play the welcome music at the start. If the browser blocks it, play on the first touch.
+const startEvents = ["click", "touchend", "keydown"];
+function startMusic() {
+  $("welcomeAudio").play()
+    .then(() => startEvents.forEach(n => removeEventListener(n, startMusic)))
+    .catch(() => {});
+}
+startEvents.forEach(n => addEventListener(n, startMusic));
+startMusic();
 
 let deferredPrompt = null;
 addEventListener("beforeinstallprompt", e => {
