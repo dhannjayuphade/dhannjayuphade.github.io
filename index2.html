@@ -1,549 +1,204 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Official Website</title>
+<title>Dhannjay Uphade | Official Website</title>
+<meta name="description" content="Dhannjay Uphade: content creator. YouTube, quizzes, games, AI tools and apps.">
+<link rel="icon" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0e1f">
 <style>
-#welcome-screen {
-  position: fixed;
-  width: 100%;
-  height: 100vh;
-  background: linear-gradient(135deg, #ff6600, #ff0000);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-  animation: fadeOut 1s ease forwards;
-  animation-delay: 3s;
-}
-
-.brand-text {
-  color: white;
-  font-size: 32px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  animation: zoomIn 2s ease;
-}
-
-@keyframes zoomIn {
-  0% { transform: scale(0.5); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes fadeOut {
-  to { opacity: 0; visibility: hidden; }
-}
-    </style>
-<style>
-body{
-  margin:0;
-  font-family:Arial, sans-serif;
-  background: White;
-  color:white;
-  text-align:center;
-}
-
-/* Navbar */
-nav{
-  background:#0000;
-  padding:15px;
-}
-
-nav a{
-  color: black;
-  text-decoration:none;
-  margin:0 15px;
-  font-weight:bold;
-}
-
-/* Hero Section */
-.hero{
-  padding:60px 20px;
-}
-
-.hero h1{
-  font-size:32px;
-  margin-bottom:10px;
-}
-
-.hero p{
-  color:red;
-}
-
-/* Social Links */
-.links{
-  margin-top:30px;
-}
-
-.links a{
-  display:inline-block;
-  margin:10px;
-  padding:12px 20px;
-  background:#ec4899;
-  color:white;
-  text-decoration:none;
-  border-radius:5px;
-  font-weight:bold;
-  transition:0.3s;
-}
-
-.links a:hover{
-  background:#db2777;
-}
-
-/* Footer */
-footer{
-  margin-top:60px;
-  padding:20px;
-  background:#000;
-  font-size:14px;
-  color:#aaa;
-}
+:root{--bg:#f5f6fc;--card:#fff;--text:#14172b;--muted:#5b607a;--line:#e3e5f2;--a:#4f46e5;--b:#db2777;--grad:linear-gradient(120deg,#4f46e5,#9333ea,#db2777)}
+body.dark{--bg:#0b0e1f;--card:#151933;--text:#eef0ff;--muted:#a6abcb;--line:#272c52}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;transition:background .3s,color .3s}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+header img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+header strong{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+#menu,#searchBox{position:sticky;top:61px;z-index:49;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px}
+#menu a{display:block;padding:10px}
+#searchBox input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.ticker{overflow:hidden;background:var(--grad);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.ticker span{display:inline-block;padding:8px 0 8px 100%;animation:tick 22s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+main{max-width:920px;margin:auto;padding:16px}
+.hero{text-align:center;padding:36px 16px;border-radius:24px;background:var(--grad);color:#fff}
+.hero img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #ffffff88}
+.hero h1{margin:12px 0 4px;font-size:clamp(24px,6vw,38px);line-height:1.2}
+.hero p{margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chips a,.chips button{padding:10px 18px;border-radius:40px;background:#fff;color:#231a5c;font-weight:700;border:0;cursor:pointer}
+h2{margin:30px 0 12px;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card i{font-style:normal;font-size:28px}
+.card small{color:var(--muted)}
+.banner img{width:100%;display:block;border-radius:20px;margin-top:30px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.videos iframe{width:100%;aspect-ratio:9/16;max-height:520px;border:0;border-radius:18px;background:#000}
+.hub{text-align:center;margin-top:30px;padding:26px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.btn{display:inline-block;margin:6px;padding:11px 22px;border:0;border-radius:40px;background:var(--grad);color:#fff;font-weight:700;cursor:pointer}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ticker span{padding-left:14px}.ticker{white-space:normal}}
+.hero{background-size:250% 250%;animation:flow 8s ease infinite,up .7s ease both}
+.hero img{animation:float 3.5s ease-in-out infinite}
+.hero h1{animation:up .8s .15s ease both}
+.hero p{animation:up .8s .3s ease both}
+.chips>*{animation:up .6s .45s ease both;transition:translate .2s,scale .2s}
+.chips>*:hover,.btn:hover{translate:0 -3px}
+.chips>*:active,.btn:active,.card:active,.icon:active{scale:.93}
+.card i{display:inline-block;width:max-content;animation:float 3s ease-in-out infinite}
+.card:nth-child(even) i{animation-delay:-1.5s}
+.reveal{opacity:0;translate:0 40px;transition:opacity .6s,translate .6s,transform .2s}
+.reveal.in{opacity:1;translate:0 0}
+.banner{position:relative;overflow:hidden;border-radius:20px;margin-top:30px}
+.banner img{margin-top:0}
+.banner::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#ffffff80,transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+.btn{background-size:200% 100%;animation:flow 4s ease infinite;transition:translate .2s,scale .2s}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes shine{60%,100%{left:140%}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}.banner::after{display:none}}
 </style>
-  
-  <!-- Fun Mode CSS -->
-  <link rel="stylesheet" href="funmode.css">
-
-  <!-- Fun Mode JS -->
-  <script src="funmode.js" defer></script>
 </head>
-
 <body>
-  <!-- Welcome Animation -->
-<div id="welcome-screen">
-  <h1 class="brand-text">welcome to DHANNJAY UPHADE official website</h1>
-</div>
-<audio autoplay>
-  <source src="welcome.mp3" type="audio/mpeg">
-</audio>
-
-  <header class="topbar">
-  
-  <div class="menu-icon" onclick="toggleMenu()">☰</div>
-
-  <div class="logo">
-    <img src="logo.png" alt="Logo">
-  </div>
-
-  <div class="search-icon" onclick="openSearch()">🔍</div>
-
+<header>
+  <button class="icon" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <img src="logo.png" alt="Logo">
+  <strong>Dhannjay Uphade</strong>
+  <button class="icon" id="searchBtn" aria-label="Search">🔍</button>
+  <button class="icon" id="themeBtn" aria-label="Dark mode">🌙</button>
 </header>
-
-<!-- Search Box -->
-<div id="searchBox" class="search-box">
-  <input type="text" placeholder="Search..." id="searchInput">
-</div>
-    <button id="toggleMode">🌙</button>
-<!-- Menu -->
-<div id="menu" class="menu">
-  <a href="index.html">Home</a>
-  <a href="ai.html">AI Tools</a>
-  <a href="quiz.html">GK Quiz</a>
-  <a href="gamehub.html">game hub</a>
-</div>
-  <div 
-
-  </div>
-
-<style>
-
-.topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#222;
-padding:10px;
-color:white;
-}
-
-.menu-icon,
-.search-icon{
-font-size:22px;
-cursor:pointer;
-}
-
-.logo img{
-height:35px;
-}
-
-.search-box{
-display:none;
-padding:10px;
-background:#eee;
-}
-
-.search-box input{
-width:100%;
-padding:8px;
-border-radius:6px;
-border:1px solid #ccc;
-}
-
-.menu{
-display:none;
-background:#333;
-}
-
-.menu a{
-display:block;
-color:white;
-padding:10px;
-text-decoration:none;
-}
-
-.menu a:hover{
-background:#444;
-}
-
-</style>
-    
-<style> 
-  .qr-btn{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:15px 35px;
-    margin:15px;
-    text-decoration:none;
-    color:white;
-    font-size:18px;
-    font-weight:600;
-    border-radius:50px;
-    overflow:hidden;
-    background:linear-gradient(45deg,#00c9ff,#92fe9d,#667eea,#764ba2);
-    background-size:300% 300%;
-    animation:gradientMove 5s ease infinite;
-    box-shadow:0 0 25px rgba(0,201,255,.5);
-    transition:.3s;
-}
-
-.qr-btn:hover{
-    transform:translateY(-5px) scale(1.05);
-    box-shadow:0 0 40px rgba(255,255,255,.7);
-}
-
-.qr-btn::before{
-    content:'';
-    position:absolute;
-    top:0;
-    left:-100%;
-    width:100%;
-    height:100%;
-    background:rgba(255,255,255,.25);
-    transform:skewX(-30deg);
-    transition:.7s;
-}
-
-.qr-btn:hover::before{
-    left:120%;
-}
-
-@keyframes gradientMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-  }
-  </style>
-<script>
-
-function toggleMenu(){
-let menu=document.getElementById("menu");
-menu.style.display = menu.style.display==="block" ? "none":"block";
-}
-
-function openSearch(){
-let box=document.getElementById("searchBox");
-box.style.display = box.style.display==="block" ? "none":"block";
-}
-
-</script>
-  
-
-<style>
-.dark-mode {
-  background:#121212;
-  color:white;
-}
-</style>
-
-<script>
-
-const btn = document.getElementById("toggleMode");
-
-btn.onclick = function(){
-
-document.body.classList.toggle("dark-mode");
-
-if(document.body.classList.contains("dark-mode")){
-btn.innerHTML="☀️";
-}else{
-btn.innerHTML="🌙";
-}
-
-}
-<canvas id="canvas"></canvas>
-
-<script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-window.addEventListener("resize", resize);
-resize();
-
-let angle = 0;
-
-function draw() {
-    ctx.fillStyle = "rgba(0,0,0,0.08)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.save();
-    ctx.translate(canvas.width / 2, canvas.height / 2);
-    ctx.rotate(angle);
-
-    for (let i = 0; i < 250; i++) {
-        ctx.beginPath();
-        ctx.strokeStyle = `hsl(${i * 2}, 100%, 60%)`;
-        ctx.lineWidth = i / 100;
-
-        ctx.arc(0, 0, i, 0, Math.PI / 2);
-        ctx.rotate(0.05);
-
-        ctx.stroke();
-    }
-
-    ctx.restore();
-
-    angle += 0.01; // rotation speed
-    requestAnimationFrame(draw);
-}
-
-draw();
-</script>
-</script>
-  <div id="loginBox">
-  <input type="text" id="username" placeholder="Enter Name">
-  <button onclick="login()">Login</button>
-</div>
-
-<script>
-function login(){
-  const user = document.getElementById("username").value;
-  localStorage.setItem("user", user);
-  document.getElementById("loginBox").innerHTML = 
-    "Welcome, " + user + " 👋";
-}
-</script>
-    <div class="news-bar">
-  <marquee>
-  🔥 New GK Quiz Added |install website app | 📺 Subscribe YouTube Channel | 🤖 New AI Tool Available | 📢 Website Updated
-  </marquee>
-    </div>
-<nav>
-<a href="https://dhannjayuphade.github.io/">Home</a>
-<a href="https://dhannjayuphade.github.io/suvichar/">About</a>
-<a href="https://chat.whatsapp.com/EKjuiqqvqBNGtPCYrRSPad">Contact</a>
+<nav id="menu" hidden>
+  <a href="index.html">🏠 Home</a>
+  <a href="ai.html">🤖 AI Tools</a>
+  <a href="quizhub.html">🧠 GK Quiz</a>
+  <a href="gamehub.html">🎮 Game Hub</a>
+  <a href="suvichar/">ℹ️ About</a>
+  <a href="https://chat.whatsapp.com/EKjuiqqvqBNGtPCYrRSPad" target="_blank" rel="noopener">💬 Contact</a>
+  <a href="login.html">👤 Login</a>
 </nav>
+<div id="searchBox" hidden><input id="searchInput" type="search" placeholder="Search tools, quizzes, games..."></div>
+<div class="ticker"><span>🔥 New GK Quiz Added | 📲 Install website app | 📺 Subscribe YouTube Channel | 🤖 New AI Tool Available | 📢 Website Updated</span></div>
 
-<div class="hero">
-<h1>Welcome To My Official Website</h1>
-<p>Content Creator | YouTube | Social Media</p>
-<style>
-
-.news-bar{
-background:#ff4d00;
-color:white;
-font-weight:bold;
-padding:8px;
-font-size:16px;
-}
-
-</style>
-<div class="links">
-<a href="https://youtube.com/@dhannjayuphade?si=jNJymHUFvh-r6lVq" target="_blank">YouTube Channel</a>
-<a href="https://www.instagram.com/dhannjayuphade?igsh=YzljYTk1ODg3Zg==/" target="_blank">follow ID</a>
-<a href="dhannjayuphade5@gmail.com">Email Me</a>
-<a href="https://dhannjayuphade.github.io/" target="_blank">go to home</a>
-</div>
-<div  class="links">
-  <a href="https://dhannjayuphade.github.io/quizhub.html">solve quiz</a>
-  <a href="https://dhannjayuphade.github.io/verify">veryfhy your quiz cirtificate</a>
-</div>
-  <div>
-    <a href="https://dhannjayuphade.github.io/aiquiz" target="_blank">go to solve quiz</a>
-    <p>go quiz hub and solve new ai quiz and achieve cirtificate </p>
-  </div>
-  <a href="https://www.instagram.com/dhannjayuphade?igsh=YzljYTk1ODg3Zg==" target="_blank">follow us on</a>
-
-  <a href="https://dhannjayuphade.github.io/index2.html" target="_blank">माझा मुख्य पेज</a>
-
-  <section class="creator-studio">
-    <img src="creator-studio.jpg" alt="Creator Studio 2.0 Advertisement">
-</section>
-
-<style>
-.creator-studio{
-    text-align:center;
-    margin:20px auto;
-    width:95%;
-    max-width:900px;
-    border-radius:20px;
-    overflow:hidden;
-    position:relative;
-    animation:float 4s ease-in-out infinite;
-    box-shadow:0 0 20px rgba(0,255,255,0.5);
-}
-
-.creator-studio img{
-    width:100%;
-    display:block;
-    border-radius:20px;
-}
-
-/* Shine Effect */
-.creator-studio::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:-120%;
-    width:50%;
-    height:100%;
-    background:linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,0.6),
-        transparent
-    );
-    transform:skewX(-25deg);
-    animation:shine 3s infinite;
-}
-
-/* Floating Animation */
-@keyframes float{
-    0%,100%{
-        transform:translateY(0px);
-    }
-    50%{
-        transform:translateY(-10px);
-    }
-}
-
-/* Moving Light */
-@keyframes shine{
-    100%{
-        left:150%;
-    }
-}
-</style>
-
-  <a href="qr.html" class="qr-btn">
-    <span>📱 QR Studio Pro</span>
-  </a>
-  <a <a href="ip-finder.html" class="card">🌍 IP & Location Finder</a>
-  
-    <a href="https://dhannjayuphade.github.io/rocket-3d-structure-/" class="qr-btn"> 
-      target="_blank"<span>rocket 3d structure 1 (web)</span> 1</a>
-    <!-- =====Download app===== -->
-<div>
-💻 <b>Download official app</b><br>
-<a href="https://www.appsgeyser.com/19569718" target="_blank">
-  <button class="glow-suvichar-btn">⬇️Download app</button>
-</a>
-</div>
-
-  <div>
-    
-    <b>visit our other websites</b><br>
-    <a href="https://dhannjayuphade.com.free" target="_blank">
-      <button class="links">vist website </button>
-    </a>
-  </div>
-  <div>
-          <b>visit face detection</b><br>
-    <a href="https://dhannjayuphade.github.io/face.html" target="_blank">
-      <button class="links">vist website </button>
-    </a>
-  </div>
-  
-  <h1>view vedio </h1>
-  </div>
-  
-  <h1>view vedio </h1>
-  <section class="video-section">
-  <h2>Latest Video</h2>
-  <iframe width="300" height="500"
-    src="https://www.youtube.com/embed/pN15Wcb4jhQ?autoplay=1&mute=1"
-    title="YouTube video"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
+<main>
+  <section class="hero">
+    <img src="logo.png" alt="">
+    <h1>Welcome To My Official Website</h1>
+    <p>Content Creator | YouTube | Social Media</p>
+    <div class="chips">
+      <a href="https://youtube.com/@dhannjayuphade?si=jNJymHUFvh-r6lVq" target="_blank" rel="noopener">▶ YouTube</a>
+      <a href="https://www.instagram.com/dhannjayuphade?igsh=YzljYTk1ODg3Zg==" target="_blank" rel="noopener">📸 Follow</a>
+      <a href="mailto:dhannjayuphade5@gmail.com">✉️ Email Me</a>
+      <button id="soundBtn">🔊 Welcome</button>
+    </div>
   </section>
-  
-  <iframe width="300" height="500"
-    src="https://www.youtube.com/embed/7Q6B3jZHjW8"
-    title="YouTube video"
-    frameborder="0"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-    allowfullscreen>
-  </iframe>
-  </section>
-  <div id="welcomePopup" class="popup">
-  <div class="popup-content">
+
+  <h2>Explore</h2>
+  <div class="grid" id="cards">
+    <a class="card" href="quizhub.html"><i>🧠</i><b>Solve Quiz</b><small>Quiz hub</small></a>
+    <a class="card" href="aiquiz.html"><i>✨</i><b>AI Quiz</b><small>Solve and get a certificate</small></a>
+    <a class="card" href="verify.html"><i>📜</i><b>Verify Certificate</b><small>Check your quiz certificate</small></a>
+    <a class="card" href="gamehub.html"><i>🎮</i><b>Game Hub</b><small>Play games</small></a>
+    <a class="card" href="ai.html"><i>🤖</i><b>AI Tools</b><small>Try the tools</small></a>
+    <a class="card" href="qr.html"><i>📱</i><b>QR Studio Pro</b><small>Make QR codes</small></a>
+    <a class="card" href="ip-finder.html"><i>🌍</i><b>IP &amp; Location Finder</b><small>Look up an IP</small></a>
+    <a class="card" href="https://dhannjayuphade.github.io/rocket-3d-structure-/" target="_blank" rel="noopener"><i>🚀</i><b>Rocket 3D Structure</b><small>Web demo</small></a>
+    <a class="card" href="face.html"><i>🙂</i><b>Face Detection</b><small>Camera demo</small></a>
+    <a class="card" href="https://www.appsgeyser.com/19569718" target="_blank" rel="noopener"><i>⬇️</i><b>Download App</b><small>Official app</small></a>
+    <a class="card" href="index.html"><i>🏡</i><b>माझा मुख्य पेज</b><small>Main page</small></a>
+  </div>
+  <p id="noResult" hidden>No results found.</p>
+
+  <section class="banner"><img src="creator-studio.jpg" alt="Creator Studio 2.0 advertisement" loading="lazy"></section>
+
+  <h2>Latest Videos</h2>
+  <div class="videos">
+    <iframe src="https://www.youtube.com/embed/pN15Wcb4jhQ" title="YouTube video 1" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe src="https://www.youtube.com/embed/7Q6B3jZHjW8" title="YouTube video 2" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+
+  <section class="hub">
     <h2>Welcome to Dhannjay Hub 🎮</h2>
-    <p>Enjoy Games, Quiz & Updates</p>
-    <button onclick="closePopup()">Enter</button>
-  </div>
-</div>
-<button id="installBtn" style="display:none;">Install App</button>
+    <p>Enjoy Games, Quiz &amp; Updates</p>
+    <a class="btn" href="gamehub.html">Enter</a>
+    <button class="btn" id="installBtn" hidden>📲 Install App</button>
+  </section>
+</main>
+<footer>© 2026 Dhannjay Uphade. All Rights Reserved</footer>
+<audio id="welcomeAudio" src="welcome.mp3" preload="none"></audio>
 
 <script>
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
+const $ = id => document.getElementById(id);
+
+$("menuBtn").onclick = () => {
+  $("menu").hidden = !$("menu").hidden;
+  $("menuBtn").setAttribute("aria-expanded", String(!$("menu").hidden));
+  $("searchBox").hidden = true;
+};
+
+function filter(q) {
+  let shown = 0;
+  document.querySelectorAll("#cards .card").forEach(c => {
+    c.hidden = !c.textContent.toLowerCase().includes(q);
+    if (!c.hidden) shown++;
+  });
+  $("noResult").hidden = shown > 0;
+}
+$("searchBtn").onclick = () => {
+  $("searchBox").hidden = !$("searchBox").hidden;
+  $("menu").hidden = true;
+  if ($("searchBox").hidden) { $("searchInput").value = ""; filter(""); }
+  else $("searchInput").focus();
+};
+$("searchInput").oninput = e => filter(e.target.value.trim().toLowerCase());
+
+function setTheme(dark) {
+  document.body.classList.toggle("dark", dark);
+  $("themeBtn").textContent = dark ? "☀️" : "🌙";
+}
+let saved = null;
+try { saved = localStorage.getItem("theme"); } catch (e) {}
+setTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+$("themeBtn").onclick = () => {
+  const dark = !document.body.classList.contains("dark");
+  setTheme(dark);
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+};
+
+$("soundBtn").onclick = () => $("welcomeAudio").play().catch(() => {});
+
+let deferredPrompt = null;
+addEventListener("beforeinstallprompt", e => {
   e.preventDefault();
   deferredPrompt = e;
-  document.getElementById('installBtn').style.display = 'block';
+  $("installBtn").hidden = false;
 });
-
-document.getElementById('installBtn').addEventListener('click', () => {
+$("installBtn").onclick = async () => {
+  if (!deferredPrompt) return;
   deferredPrompt.prompt();
-});
-    </script>
-<style>
-.popup {
-  position: fixed;
-  top:0; left:0;
-  width:100%; height:100%;
-  background: rgba(0,0,0,0.6);
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("installBtn").hidden = true;
+};
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll("#cards .card, main h2, .banner, .videos iframe, .hub").forEach(el => {
+    el.classList.add("reveal");
+    io.observe(el);
+  });
 }
-.popup-content {
-  background:white;
-  padding:20px;
-  border-radius:10px;
-  text-align:center;
-}
-.popup button {
-  padding:8px 15px;
-}
-</style>
-
-<script>
-function closePopup(){
-  document.getElementById("welcomePopup").style.display="none";
-}
-    </script>
-  <script src="navbar.js"></script>
-<footer>
-© 2026 All Rights Reserved
-</footer>
-
+</script>
+<script src="navbar.js"></script>
 </body>
 </html>
